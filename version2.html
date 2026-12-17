@@ -3611,8 +3611,14 @@
             return copy;
         }
 
+        function shuffleByPart(list) {
+            const p1 = shuffleArray(list.filter(q => q.part === 1));
+            const p2 = shuffleArray(list.filter(q => q.part === 2));
+            return [...p1, ...p2];
+        }
+
         function shuffleQuestions() {
-            questions = shuffleArray(questions);
+            questions = shuffleByPart(questions);
             applyFilters();
         }
 
@@ -3709,7 +3715,7 @@
             document.getElementById('timerBox').classList.add('flex');
 
             if (shouldShuffle) {
-                questions = shuffleArray(questions).map(q => {
+                questions = shuffleByPart(questions).map(q => {
                     if (q.part === 1) return { ...q, options: shuffleArray(q.options) };
                     if (q.part === 2) return { ...q, statements: shuffleArray(q.statements) };
                     return q;
